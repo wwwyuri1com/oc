@@ -51,7 +51,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--oc-accent);outline-
 /* A narrow card canvas and an independent right-hand META rail. */
 .oc-collection{display:grid;grid-template-columns:minmax(0,1fr) 53px;gap:0px;align-items:start;justify-content:center;min-width:0}
 /* META rail: readable one/two-line labels with the same distance to the underline. */
-.oc-tabs{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:stretch;gap:4px;position:static;align-self:start;min-width:0;}
+.oc-tabs{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:stretch;gap:4px;position:sticky;top:0;align-self:start;min-width:0;max-height:100dvh;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-inline:4px 8px;margin-inline:-4px -8px;}
 .oc-tabs button{position:relative;flex:none;display:flex;align-items:flex-end;justify-content:center;align-self:flex-end;min-width:0;width:54px;max-width:100%;height:44px;    transform: rotate(-15deg);
     padding: 0 14px 8px 4px;border:0;border-radius:10px;background:transparent;color:#aea6b1;font-size:11px;font-weight:normal;line-height:1.22;cursor:pointer;transition:color .2s,background .2s}
 .oc-tabs .oc-tab-label{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;max-width:100%;min-width:0;max-height:2.44em;flex:0 1 auto;text-align:center;text-wrap:balance;overflow-wrap:anywhere;white-space:normal;pointer-events:none;transform:translateX(7px)}
@@ -60,6 +60,27 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--oc-accent);outline-
 .oc-tabs button[aria-pressed=true]::after{background:#fa6699;box-shadow:0 -4px 12px 1px rgba(250,102,153,.72),0 0 8px rgba(250,102,153,.42)}
 .oc-tabs button:hover{color:#fa6699;}
 .oc-tabs button:focus-visible{outline:none;color:#fff}.oc-tabs button:focus-visible::after{background:var(--oc-accent);box-shadow:0 -4px 12px rgba(250,102,153,.72)}
+.oc-tab-menu,.oc-tab-group{min-width:0}
+.oc-tab-list{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding-block:4px}
+.oc-tab-menu summary{box-sizing:border-box;list-style:none;cursor:pointer;text-align:center;overflow-wrap:anywhere;padding:6px 2px;color:#d6c6d0;font-size:11px;line-height:1.25}
+.oc-tab-menu summary::-webkit-details-marker{display:none}
+.oc-tab-menu summary::after{content:"";display:block;width:5px;height:5px;margin:3px auto;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(-45deg)}
+.oc-tab-menu details[open]>summary::after,.oc-tab-menu[open]>summary::after{transform:rotate(45deg)}
+.oc-tab-menu>summary{font-weight:650;letter-spacing:.06em}
+.oc-tab-group{border:0;background:transparent}
+.oc-tab-group>summary{transform:rotate(-15deg);padding:8px 2px;color:#fa6699;min-height:44px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.oc-tab-group[open]>summary{color:#fa6699}
+/* Keep the META heading visible even when an expanded menu exceeds the viewport. */
+.oc-tabs::-webkit-scrollbar{display:none}
+.oc-tab-menu>summary{position:sticky;top:0;z-index:1;background:var(--oc-stage)}
+/* On Index, clipping without a nested scrolling ancestor lets sticky use the page viewport. */
+body.oc-index{overflow-x:clip}
+.oc-index .oc-shell{overflow:clip}
+/* COLL uses its own scroll viewport, rather than the browser window. */
+.oc-collection-scroll{container-type:size}
+.oc-collection-scroll .oc-tabs{max-height:100cqh}
+.oc-tab-menu summary:hover,.oc-tab-menu summary:focus-visible{color:var(--oc-accent)}
+.oc-tab-menu summary:focus-visible{outline:1px solid currentColor;outline-offset:-2px}
 .oc-collection-main{grid-column:1;grid-row:1;min-width:0;width:100%;max-width:290px;padding-left:15px;}
 .oc-banner-wrap{position:relative;overflow:hidden;margin:4px 0 22px;border-radius:14px;border:1px solid rgba(255,255,255,.13);background:#1e1e23}
 .oc-banner{display:block;aspect-ratio:5/1;width:100%;object-fit:cover;object-position:center}

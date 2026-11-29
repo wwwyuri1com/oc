@@ -110,6 +110,23 @@
    }));
  });
  const initial=new URLSearchParams(location.search).get('oc')||'';
+ document.querySelectorAll('.oc-tab-menu').forEach(menu=>{
+   const groups=[...menu.querySelectorAll('.oc-tab-group')];
+   for(const group of groups){
+     if('name' in group)continue;
+     group.querySelector('summary').addEventListener('click',()=>{
+       if(!group.open)for(const other of groups)if(other!==group)other.open=false;
+     });
+   }
+ });
+ if(initial){
+   for(const group of document.querySelectorAll('.oc-tab-group')){
+     if([...group.querySelectorAll('[data-meta]')].some(tab=>tab.dataset.meta===initial)){
+       group.open=true;
+       break;
+     }
+   }
+ }
  filter([...document.querySelectorAll('[data-meta]')].some(b=>b.dataset.meta===initial)?initial:'');
  document.querySelectorAll('[data-meta]').forEach(b=>b.addEventListener('click',()=>{filter(b.dataset.meta);if(!document.getElementById('oc-collection-dialog')){const url=new URL(location.href);if(b.dataset.meta)url.searchParams.set('oc',b.dataset.meta);else url.searchParams.delete('oc');history.replaceState(null,'',url)}}));
  const dialog=document.getElementById('oc-collection-dialog');
